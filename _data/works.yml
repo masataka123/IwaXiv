@@ -73,3 +73,18 @@
     comments: "I built an agent-based system that runs haiku workshops and study sessions and produces haiku. I know nothing about haiku myself. I’m showing it to a friend and making improvements."
     body: |
       [Latest usage guide (Japanese README)](https://github.com/masataka123/haiku-atelier/blob/main/README.md)
+
+- id: "2612.0001"
+  published_on: "2026-12-11"
+  type: notes
+  topics: [AG, GT]
+  human_verified: false
+  pdf: /assets/works/2612.0001/klt_fano_fivefold.pdf
+  ja:
+    title: ℙ⁵に同相だが双正則ではない klt Fano 5次元多様体
+    summary: 重み付き射影空間における2つの6次超曲面の完全交叉を用いて、複素射影空間 ℙ⁵ に同相だが双正則ではない Gorenstein klt Fano 5次元多様体の構成を提示するノート。8ページ。
+    comments: '[GKP24, Theorem 41, p. 155]と[GKP24, Proposition 24(3), p. 151] に関する誤りをAIが指摘してきたので共有します. 難しすぎるので人間による検証はまだです. '
+  en:
+    title: A klt Fano Fivefold Homeomorphic but Not Biholomorphic to ℙ⁵
+    summary: This note presents a construction of a Gorenstein klt Fano fivefold, homeomorphic but not biholomorphic to complex projective space ℙ⁵, as a complete intersection of two sextic hypersurfaces in a weighted projective space. 8 pages.
+    comments: 'AI pointed out errors concerning [GKP24, Theorem 41, p. 155] and [GKP24, Proposition 24(3), p. 151], so I am sharing this note. The arguments are too difficult for me to verify at this point and have not yet been checked by a human.'
