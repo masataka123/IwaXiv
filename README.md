@@ -52,7 +52,31 @@ bundle exec jekyll serve --livereload
 `assets/works/固定番号/` にファイルを置き、`_data/works.yml` の該当する項目にパスを書きます。GitHubのブラウザ画面からファイルを追加するときは、リポジトリの **Add file → Upload files** を使います。 [GitHub Docs](https://docs.github.com/ja/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)
 
 - **PDF** は `pdf` に指定します。一覧に `[abs, pdf]`、個別ページに `PDF` リンクが出ます。漫画をPDFで配布する場合も同じ指定です。
-- **画像** は `images` に閲覧順で並べます。PNG、JPEG、WebPなどを個別ページに縦に表示します。`alt` には各画像の内容を日英で記入できます。
+- **画像** は `images` に閲覧順で並べます。PNG、JPEG、WebPなどを使えます。`alt` には各画像の内容を日英で記入できます。
+
+### 漫画の掲載
+
+`type: comic` の作品に `images` を登録すると、個別ページの要旨の下にビューアーが自動で入ります。画像は本編の1ページ目から順に指定します。初期表示は縦読みで、画像を押すと次のページへ進みます。見開きでは右に奇数ページ、左に偶数ページを表示します。個別ページのURLは従来どおりです。
+
+- 表紙がある場合は `cover` に指定します。表紙は単独で表示され、本編のページ数には含まれません。
+- 各画像に `title.ja`、`title.en` を追加するとページ一覧に見出しが付きます。
+- 画像は共通の `images` と `cover` を使えます。言語ごとに異なる場合は `ja` と `en` の中で指定します。日本語版しかない場合は英語の備考にも明記します。
+- PDFは任意です。表紙の文字版を掲載する場合は `2612.0002` の `cover.label` と `cover.transcript` を参照してください。
+- 従来どおり画像だけを並べる例外は作品に `viewer: false` を指定します。写真など漫画以外の画像は従来の表示です。
+
+作品データのうち、画像の指定例を示します。
+
+```yaml
+  type: comic
+  cover:
+    src: /assets/works/YYMM.NNNN/cover.png
+    alt: { ja: 表紙, en: Cover }
+  images:
+    - src: /assets/works/YYMM.NNNN/01.png
+      alt: { ja: 旅先から手紙が届く。, en: A letter arrives from abroad. }
+    - src: /assets/works/YYMM.NNNN/02.png
+      alt: { ja: 二人が手紙を開く。, en: Two friends open the letter. }
+```
 
 次の例の `pdf` と `images` は作品項目の `type` や `topics` と同じ階層に追加します。どちらも任意です。
 

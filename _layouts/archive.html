@@ -53,7 +53,7 @@ layout: default
                 <div class="entry" data-kind="{{ work.type }}" data-topics="{{ work.topics | join: ' ' }}">
                   <dt>[{{ position }}] <a href="{{ detail_path }}">IwaXiv:{{ work.id }}</a> [<a href="{{ detail_path }}" aria-label="{{ locale.detail_link }} — {{ localized.title | escape }}">abs</a>{% if pdf %}, <a href="{{ pdf | relative_url | escape }}" aria-label="PDF — {{ localized.title | escape }}">pdf</a>{% endif %}]</dt>
                   <dd>
-                    <h3>{{ localized.title | escape }}</h3>
+                    <h3>{% if work.type == 'comic' and work.viewer != false %}<a class="comic-title" href="{{ detail_path }}">{{ localized.title | escape }}</a>{% else %}{{ localized.title | escape }}{% endif %}</h3>
                     {% if localized.authors %}<p class="authors">{{ localized.authors | escape }}</p>{% endif %}
                     <p class="entry-notes">{{ locale.comments }}: {{ localized.comments | default: localized.summary | escape }}</p>
                     <p class="entry-notes"><span class="entry-type">{{ locale.type }}: <strong>{{ type[page.lang] }}</strong></span> {{ locale.topic }}: {% include topics.html work=work locale=locale %}</p>

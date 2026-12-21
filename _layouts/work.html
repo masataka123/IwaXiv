@@ -7,15 +7,25 @@ layout: default
 {%- assign type = site.data.taxonomy.types[work.type] -%}
 {%- assign pdf = localized.pdf | default: work.pdf -%}
 {%- assign images = localized.images | default: work.images -%}
+{%- assign cover = localized.cover | default: work.cover -%}
 <main id="main-content" class="container">
-  <article class="work-detail">
+  <article class="work-detail{% if page.reader_path %} comic-detail{% endif %}">
     <p class="record-id"><strong>IwaXiv:{{ work.id }}</strong> [<a href="{{ locale.archive_path | relative_url }}#archive">{{ locale.archive_title }}</a>]</p>
     <p class="posted">[{{ locale.published }} <time datetime="{{ work.published_on }}">{{ work.published_on }}</time>]</p>
 
     <h1>{{ localized.title | escape }}</h1>
     {% if localized.authors %}<p class="byline">{{ localized.authors | escape }}</p>{% endif %}
-    {% if pdf %}<p><a href="{{ pdf | relative_url | escape }}">PDF</a></p>{% endif %}
+    {% if pdf and page.reader_path == nil %}<p><a href="{{ pdf | relative_url | escape }}">PDF</a></p>{% endif %}
     <p><strong>{{ locale.abstract }}:</strong> {{ localized.summary | escape }}</p>
+    {% if page.reader_path %}
+      <iframe class="comic-view" title="{{ localized.title | escape }}" src="{{ page.reader_path | relative_url }}" allowfullscreen></iframe>
+      <noscript>
+        <style>.comic-view { display: none; }</style>
+        {% if pdf %}<a href="{{ pdf | relative_url | escape }}">PDF</a>{% endif %}
+        {% if cover %}<img src="{{ cover.src | relative_url | escape }}" alt="{{ cover.alt[page.lang] | escape }}">{% endif %}
+        {% include work-images.html %}
+      </noscript>
+    {% endif %}
     {% if localized.comments %}<p><strong>{{ locale.comments }}:</strong> {{ localized.comments | escape }}</p>{% endif %}
     <dl class="record-metadata">
       <div>
@@ -28,13 +38,8 @@ layout: default
       </div>
     </dl>
     {% include human-verification.html work=work locale=locale %}
-    {% if images %}
-      <div class="work-images">
-        {% for image in images %}
-          {% assign page_label = locale.image_page | replace: '%n%', forloop.index %}
-          <img src="{{ image.src | relative_url | escape }}" alt="{{ image.alt[page.lang] | default: page_label | escape }}" loading="lazy">
-        {% endfor %}
-      </div>
+    {% if images and page.reader_path == nil %}
+      {% include work-images.html %}
     {% endif %}
     {% if localized.body %}
       <div class="work-body">

@@ -157,6 +157,20 @@ h1 { margin: 0 0 0.85rem; font-size: 2rem; line-height: 1.2; }
 }
 
 .work-detail h1 { margin-bottom: 0.45rem; }
+.entry .comic-title, .entry .comic-title:visited { color: inherit; }
+.comic-detail .record-id, .comic-detail .posted { display: inline; margin-right: 0.6rem; }
+.comic-detail h1 { margin-top: 0.6rem; font-size: clamp(1.32rem, 4vw, 1.8rem); }
+.comic-detail p { margin-block: 0.4rem; }
+.comic-detail noscript img { max-width: 100%; }
+.comic-view {
+  display: block;
+  width: 100%;
+  height: 92vh;
+  height: 92svh;
+  margin-block: 1rem;
+  border: 0;
+  background: #111214;
+}
 .record-id, .posted, .byline { margin: 0 0 0.6rem; }
 .posted { color: var(--muted); font-size: 0.94rem; }
 

@@ -1,0 +1,52 @@
+ja:
+  cover: 表紙
+  next: 次のページ
+  previous: 前のページ
+  next_hint: 画像を押すと次へ ↓
+  side_hint: 左側を押すと次へ
+  end: 最終ページ
+  drag: ドラッグで移動
+  full: 全画面表示
+  exit: 全画面を終了
+  close: 閉じる
+  seek: ページ移動
+  gallery: ページ一覧
+  modes: 読み方
+  single: 単ページ
+  spread: 見開き
+  column: 縦読み
+  out: 縮小
+  reset: 画面に合わせる
+  in: 拡大
+  help: 操作方法
+  text: 文字で読む
+  image: 画像で見る
+  original: 画像を原寸で開く
+  instructions: 縦読みでは画像のどこを押しても次のページへ進みます。上下にスクロールしても読めます。単ページと見開きでは左側を押すと次へ、右側を押すと前へ戻ります。
+  zoom_help: 拡大中はドラッグで移動できます。ページを指定するには下のバーかページ一覧を使ってください。
+en:
+  cover: Cover
+  next: Next page
+  previous: Previous page
+  next_hint: Tap to advance ↓
+  side_hint: Tap left to advance
+  end: Last page
+  drag: Drag to pan
+  full: Full screen
+  exit: Exit full screen
+  close: Close
+  seek: Go to page
+  gallery: Pages
+  modes: Reading mode
+  single: Single
+  spread: Spread
+  column: Vertical
+  out: Zoom out
+  reset: Fit to screen
+  in: Zoom in
+  help: Controls
+  text: Read text
+  image: View image
+  original: Open full-size image
+  instructions: In vertical mode, tap anywhere on the image to advance or scroll up and down. In single and spread modes, tap the left side to go forward or the right side to go back.
+  zoom_help: Drag to pan while zoomed in. Use the slider or page thumbnails to jump to a page.

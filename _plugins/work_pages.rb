@@ -28,6 +28,14 @@ module IwaXiv
             "title" => work.fetch(language).fetch("title")
           )
           site.pages << page
+
+          images = work.dig(language, "images") || work["images"]
+          next unless work["type"] == "comic" && work["viewer"] != false && images && !images.empty?
+
+          page.data["reader_path"] = "/#{directory}/reader.html"
+          reader = Jekyll::PageWithoutAFile.new(site, site.source, directory, "reader.html")
+          reader.data.merge!("layout" => "reader", "lang" => language, "work" => work)
+          site.pages << reader
         end
       end
 

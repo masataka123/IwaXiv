@@ -33,6 +33,7 @@
 - id: "2611.0003"
   published_on: "2026-11-19"
   type: comic
+  viewer: false
   topics: [AG]
   human_verified: true
   ja:
@@ -88,3 +89,121 @@
     title: A klt Fano Fivefold Homeomorphic but Not Biholomorphic to ℙ⁵
     summary: This note presents a construction of a Gorenstein klt Fano fivefold, homeomorphic but not biholomorphic to complex projective space ℙ⁵, as a complete intersection of two sextic hypersurfaces in a weighted projective space. 8 pages.
     comments: 'AI pointed out errors concerning [GKP24, Theorem 41, p. 155] and [GKP24, Proposition 24(3), p. 151], so I am sharing this note. The arguments are too difficult for me to verify at this point and have not yet been checked by a human.'
+
+- id: "2612.0002"
+  published_on: "2026-12-21"
+  type: comic
+  topics: [others]
+  human_verified: true
+  pdf: /assets/works/2612.0002/Folio-2045.pdf
+  ja:
+    title: 数学は未来へ、数学者は過去へ。
+    summary: もしAIがすべての問題を解いてしまったら、それでも数学を続ける？　リーフェとノアが「数学の未来・十大予想」をめぐって語り合います。
+    comments: ChatGPTと一緒に予想と物語を考え、作画にはAIを使いました。表紙＋本編10ページ。
+  en:
+    title: Mathematics Moves Forward, Mathematicians Go Back in Time
+    summary: If AI solved every problem, would you still do mathematics? Two friends discuss ten predictions for the future of mathematics.
+    comments: The predictions and story were developed with ChatGPT. The artwork was generated with AI. Cover and ten pages in Japanese.
+  cover:
+    src: /assets/works/2612.0002/Folio-Predictions.png
+    title:
+      ja: 数学の未来・十大予想
+      en: Ten Predictions for the Future of Mathematics
+    alt:
+      ja: 数学の未来・十大予想。2026年から2045年までの年表。上部の「十大予想」から文字でも読めます。
+      en: A timeline of ten predictions for mathematics from 2026 to 2045, in Japanese.
+    label:
+      ja: 十大予想
+      en: Predictions
+    transcript:
+      - heading: 2026年　数学の宗教化
+        text: AIが生んだ難解な理論を、数学者たちが神託のように何年もかけて読み解く。
+      - heading: 2027年　数学の博物学化
+        text: AIが作る膨大な図形や数式から、珍しいものを探し出し、観察・分類する。
+      - heading: 2029年　すべての未解決問題の消滅
+        text: AIがすべての未解決問題を解き、新しい問題もその場で解いてしまう。
+      - heading: 2030年　数学のルネサンス
+        text: AIの助けを借りて、数学・科学・哲学・文学・芸術を横断する万能人が復活する。
+      - heading: 2031年　数学の娯楽産業化
+        text: 数学のゲームや漫画が大ヒットし、数学者が難問に挑む姿を大観衆が見守る。
+      - heading: 2034年　師匠制度の復活
+        text: 師匠から問題の選び方や証明の美意識を受け継ぎ、数学に独自の流派が生まれる。
+      - heading: 2036年　業績主義からの解放
+        text: 論文の数や掲載誌、誰が先に証明したかを気にせず、好きな数学を研究できる。
+      - heading: 2038年　数学の脱国際化
+        text: 身近なAIが研究仲間になり、国際交流が減って、各地に独自の数学文化が育つ。
+      - heading: 2040年　人類数学の黄金時代と終焉
+        text: 最先端の研究はAIに任せ、数学の世界を自分で探検する人は史上最多になる。
+      - heading: 2045年　数学の伝統芸能化
+        text: 人の手で受け継がれた美しい証明技法が無形文化財となり、数学者が人間国宝になる。
+  images:
+    - src: /assets/works/2612.0002/Folio-2045-01.png
+      title:
+        ja: 遠い国から届いた一枚の紙
+        en: A Sheet of Paper from Afar
+      alt:
+        ja: 水路沿いのカフェで、リーフェがノアに十大予想を見せる。予想した年の根拠は「勘だって！」
+        en: "Page 1 (Japanese): A Sheet of Paper from Afar"
+    - src: /assets/works/2612.0002/Folio-2045-02.png
+      title:
+        ja: 神様と博物学者
+        en: A Deity and a Naturalist
+      alt:
+        ja: AIの証明を神託のように読み解くノアと、一万個の図形から珍しい形を見つけて模型を作りたいリーフェ。
+        en: "Page 2 (Japanese): A Deity and a Naturalist"
+    - src: /assets/works/2612.0002/Folio-2045-03.png
+      title:
+        ja: 未解決問題が消える日
+        en: The Day Open Problems Disappear
+      alt:
+        ja: 何年も考えた問題をAIが一瞬で解いたら、自分も落ち込むとノアは言う。それでも、考えてきた方法でもう少し遊んでみたい。
+        en: "Page 3 (Japanese): The Day Open Problems Disappear"
+    - src: /assets/works/2612.0002/Folio-2045-04.png
+      title:
+        ja: 万能人と冒険者
+        en: Polymaths and Explorers
+      alt:
+        ja: リーフェは、世界の形を変えながら冒険するゲームを思いつく。ノアは極小モデル理論を思い浮かべ、書きかけの旅行記を心配する。
+        en: "Page 4 (Japanese): Polymaths and Explorers"
+    - src: /assets/works/2612.0002/Folio-2045-05.png
+      title:
+        ja: 数学者の自由
+        en: Freedom for Mathematicians
+      alt:
+        ja: 師匠からどんな証明を美しいと思うかを学ぶ話。何になるか分からない方法を何年でも考えたいノアを、リーフェは工房に誘う。
+        en: "Page 5 (Japanese): Freedom for Mathematicians"
+    - src: /assets/works/2612.0002/Folio-2045-06.png
+      title:
+        ja: 世界の数学を巡る旅
+        en: A Journey through Mathematics
+      alt:
+        ja: 土地ごとに違う数学が育ったら、ますます旅行したくなる。伝統的な証明を披露する人間国宝になったノアの想像図。
+        en: "Page 6 (Japanese): A Journey through Mathematics"
+    - src: /assets/works/2612.0002/Folio-2045-07.png
+      title:
+        ja: 地図が完成しても
+        en: When the Map Is Complete
+      alt:
+        ja: 地図に載った湖でも、初めて見る人には発見がある。「地図が完成しても、旅は終わらないんだね」
+        en: "Page 7 (Japanese): When the Map Is Complete"
+    - src: /assets/works/2612.0002/Folio-2045-08.png
+      title:
+        ja: 四つの時計
+        en: Four Clocks
+      alt:
+        ja: AIが変わるのに3年、人間が変わるのに5年、制度が変わるのに10年、文化が変わるのに20年。
+        en: "Page 8 (Japanese): Four Clocks"
+    - src: /assets/works/2612.0002/Folio-2045-09.png
+      title:
+        ja: 未来へ進む数学、過去へ戻る数学者
+        en: Mathematics and Time
+      alt:
+        ja: 数学は未来へ進んでいくのに、数学者は過去へ戻っていく。二人が思い浮かべた未来は、フォリオの暮らしにそっくりだった。
+        en: "Page 9 (Japanese): Mathematics and Time"
+    - src: /assets/works/2612.0002/Folio-2045-10.png
+      title:
+        ja: 2045年の約束
+        en: A Promise for 2045
+      alt:
+        ja: 数学の発展に貢献できなくなっても続けるかと聞かれ、ノアは「続けるよ」と即答する。二人は2045年にここで答え合わせをする約束を交わす。
+        en: "Page 10 (Japanese): A Promise for 2045"

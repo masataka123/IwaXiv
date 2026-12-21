@@ -1,0 +1,111 @@
+---
+---
+{% assign work = page.work %}
+{% assign localized = work[page.lang] %}
+{% assign pdf = localized.pdf | default: work.pdf %}
+{% assign cover = localized.cover | default: work.cover %}
+{% assign images = localized.images | default: work.images %}
+{% assign ui = site.data.reader[page.lang] %}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>{{ localized.title | escape }} · IwaXiv</title>
+  <link rel="stylesheet" href="{{ '/assets/css/reader.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/reader.js' | relative_url }}"></script>
+</head>
+<body>
+<template id="sheets">
+  {% if cover %}
+    <img data-cover data-title="{{ cover.title[page.lang] | escape }}" src="{{ cover.src | relative_url | escape }}" alt="{{ cover.alt[page.lang] | default: ui.cover | escape }}">
+  {% endif %}
+  {% for image in images %}
+    {% assign label = site.data.locales[page.lang].image_page | replace: '%n%', forloop.index %}
+    <img data-title="{{ image.title[page.lang] | escape }}" src="{{ image.src | relative_url | escape }}" alt="{{ image.alt[page.lang] | default: label | escape }}">
+  {% endfor %}
+</template>
+<div id="reader" class="embedded" data-ui="{{ ui | jsonify | escape }}">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="sheet" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v6h5M8 12h8M8 16h6"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></symbol>
+    <symbol id="fullscreen" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+    <symbol id="exit" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="single" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/></symbol>
+    <symbol id="spread" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="1.5"/><path d="M12 4v16"/></symbol>
+    <symbol id="column" viewBox="0 0 24 24"><path d="M5 1v4h14V1M5 23v-4h14v4"/><rect x="5" y="8" width="14" height="8" rx="1"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8c-.8.3-1 .9-1 2.2m0 3h.01"/></symbol>
+  </svg>
+  <header>
+    <span id="hint"></span>
+    <nav>
+      {% if cover.transcript %}
+        <button id="bonus"><svg><use href="#list"/></svg>{{ cover.label[page.lang] | default: ui.cover | escape }}</button>
+      {% endif %}
+      {% if pdf %}<a href="{{ pdf | relative_url | escape }}" target="_blank" rel="noopener"><svg><use href="#sheet"/></svg>PDF</a>{% endif %}
+      <button id="expand" aria-label="{{ ui.full }}" title="{{ ui.full }} (F)"><svg><use href="#fullscreen"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <div id="viewport" tabindex="0" aria-label="{{ localized.title | escape }}"><div id="pages"></div></div>
+    <button id="left" class="turn"><svg><use href="#arrow"/></svg></button>
+    <button id="right" class="turn"><svg><use href="#arrow"/></svg></button>
+  </main>
+  <footer>
+    <input type="range" min="0" value="0" aria-label="{{ ui.seek }}" id="seek">
+    <div class="controls">
+      <div class="location">
+        <button id="contents" aria-label="{{ ui.gallery }}" title="{{ ui.gallery }} (T)"><svg><use href="#grid"/></svg><span>{{ ui.gallery }}</span></button>
+        <output id="pageLabel" aria-live="polite"></output>
+      </div>
+      <div class="modes" role="group" aria-label="{{ ui.modes }}">
+        <button data-mode="single" title="{{ ui.single }} (1)"><svg><use href="#single"/></svg>{{ ui.single }}</button>
+        <button data-mode="spread" title="{{ ui.spread }} (2)"><svg><use href="#spread"/></svg>{{ ui.spread }}</button>
+        <button data-mode="column" title="{{ ui.column }} (3)"><svg><use href="#column"/></svg>{{ ui.column }}</button>
+      </div>
+      <div class="tools">
+        <button id="minusZoom" aria-label="{{ ui.out }}" title="{{ ui.out }} (−)"><svg><use href="#minus"/></svg></button>
+        <button id="scale" title="{{ ui.reset }} (0)">100%</button>
+        <button id="plusZoom" aria-label="{{ ui.in }}" title="{{ ui.in }} (+)"><svg><use href="#plus"/></svg></button>
+        <button id="guide" aria-label="{{ ui.help }}" title="{{ ui.help }} (?)"><svg><use href="#help"/></svg></button>
+      </div>
+    </div>
+  </footer>
+  <dialog id="thumbnails" aria-labelledby="tocTitle">
+    <div class="bar"><h2 id="tocTitle">{{ ui.gallery }}</h2><button data-close aria-label="{{ ui.close }}"><svg><use href="#close"/></svg></button></div>
+    <div id="gallery"></div>
+  </dialog>
+  {% if cover.transcript %}
+  <dialog id="predictions" aria-labelledby="bonusTitle">
+    <div class="bar"><h2 id="bonusTitle">{{ cover.title[page.lang] | default: ui.cover | escape }}</h2><button id="switchBonus">{{ ui.text }}</button><button data-close aria-label="{{ ui.close }}"><svg><use href="#close"/></svg></button></div>
+    <a id="poster" href="{{ cover.src | relative_url | escape }}" target="_blank" rel="noopener" title="{{ ui.original }}"><img width="2048" height="3072" alt="{{ cover.alt[page.lang] | escape }}"></a>
+    <dl id="timeline" hidden>
+      {% for row in cover.transcript %}
+        <dt>{{ row.heading | escape }}</dt><dd>{{ row.text | escape }}</dd>
+      {% endfor %}
+    </dl>
+  </dialog>
+  {% endif %}
+  <dialog id="shortcuts" aria-labelledby="helpTitle">
+    <div class="bar"><h2 id="helpTitle">{{ ui.help }}</h2><button data-close aria-label="{{ ui.close }}"><svg><use href="#close"/></svg></button></div>
+    <div class="instructions">
+      <p>{{ ui.instructions }}</p>
+      <dl>
+        <dt>{{ ui.next }} / {{ ui.previous }}</dt><dd>↓ / ↑</dd>
+        <dt>{{ ui.single }} / {{ ui.spread }} / {{ ui.column }}</dt><dd>1 / 2 / 3</dd>
+        <dt>{{ ui.gallery }}</dt><dd>T</dd>
+        <dt>{{ ui.in }} / {{ ui.out }} / {{ ui.reset }}</dt><dd>＋ / − / 0</dd>
+        <dt>{{ ui.full }}</dt><dd>F</dd>
+        <dt>{{ ui.close }}</dt><dd>Esc</dd>
+      </dl>
+      <p>{{ ui.zoom_help }}</p>
+    </div>
+  </dialog>
+</div>
+</body>
+</html>
